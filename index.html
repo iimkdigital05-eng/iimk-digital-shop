@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IIMk DIGITAL — Formations Business & Digital</title>
+<style>
+  :root{
+    --cream:#FBF4E9;
+    --ink:#1F2A1E;
+    --sun:#E8853A;
+    --leaf:#2F5E3B;
+    --leaf-light:#447A52;
+    --line:#E0D5C0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Georgia', 'Times New Roman', serif;
+    line-height:1.5;
+  }
+  .display{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-weight:800;
+    letter-spacing:-0.02em;
+  }
+  header{
+    padding:24px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid var(--line);
+  }
+  .logo{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-weight:800;
+    font-size:1.3rem;
+    color:var(--leaf);
+  }
+  .logo span{color:var(--sun);}
+  nav a{
+    color:var(--ink);
+    text-decoration:none;
+    margin-left:24px;
+    font-size:0.95rem;
+    font-family:'Helvetica Neue', Arial, sans-serif;
+  }
+  .hero{
+    padding:80px 20px 60px;
+    max-width:780px;
+    margin:0 auto;
+    text-align:center;
+  }
+  .eyebrow{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:0.85rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--leaf);
+    margin-bottom:16px;
+  }
+  .hero h1{
+    font-size:3rem;
+    line-height:1.1;
+    margin-bottom:20px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--sun);
+  }
+  .hero p{
+    font-size:1.15rem;
+    color:#4A4438;
+    max-width:540px;
+    margin:0 auto 32px;
+  }
+  .btn{
+    display:inline-block;
+    background:var(--leaf);
+    color:#fff;
+    padding:16px 36px;
+    border-radius:6px;
+    text-decoration:none;
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-weight:700;
+    font-size:1rem;
+    transition:background 0.2s;
+  }
+  .btn:hover{background:var(--leaf-light);}
+  .btn-outline{
+    display:inline-block;
+    border:2px solid var(--ink);
+    color:var(--ink);
+    padding:14px 32px;
+    border-radius:6px;
+    text-decoration:none;
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-weight:700;
+    font-size:0.95rem;
+    margin-left:12px;
+  }
+
+  /* Signature: ticket-style product cards */
+  .products{
+    padding:40px 20px 80px;
+    max-width:900px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:32px;
+  }
+  @media (max-width:700px){
+    .products{grid-template-columns:1fr;}
+    .hero h1{font-size:2.2rem;}
+  }
+  .ticket{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:10px;
+    position:relative;
+    overflow:hidden;
+    padding:32px 28px;
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 4px 0 var(--line);
+  }
+  .ticket::before, .ticket::after{
+    content:'';
+    position:absolute;
+    width:28px;
+    height:28px;
+    background:var(--cream);
+    border-radius:50%;
+    top:50%;
+    transform:translateY(-50%);
+  }
+  .ticket::before{left:-14px;}
+  .ticket::after{right:-14px;}
+  .ticket-tag{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:0.75rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    font-weight:700;
+    margin-bottom:8px;
+  }
+  .tag-free{color:var(--leaf);}
+  .tag-paid{color:var(--sun);}
+  .ticket h3{
+    font-size:1.5rem;
+    margin-bottom:10px;
+    line-height:1.25;
+  }
+  .ticket p{
+    color:#6B6354;
+    font-size:0.95rem;
+    margin-bottom:24px;
+    flex-grow:1;
+  }
+  .ticket .price{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-weight:800;
+    font-size:1.4rem;
+    margin-bottom:16px;
+  }
+  .ticket .price .free{color:var(--leaf);}
+  .ticket hr{
+    border:none;
+    border-top:1px dashed var(--line);
+    margin-bottom:20px;
+  }
+  .ticket a{
+    text-align:center;
+    background:var(--ink);
+    color:#fff;
+    padding:13px;
+    border-radius:6px;
+    text-decoration:none;
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-weight:700;
+    font-size:0.9rem;
+  }
+  .ticket a:hover{background:var(--leaf);}
+
+  .affiliate{
+    background:var(--leaf);
+    color:#fff;
+    text-align:center;
+    padding:60px 20px;
+  }
+  .affiliate h2{
+    font-size:1.8rem;
+    margin-bottom:12px;
+  }
+  .affiliate p{
+    color:#D9E8DC;
+    max-width:480px;
+    margin:0 auto 28px;
+  }
+  .affiliate .btn{background:var(--sun);color:#1F2A1E;}
+  .affiliate .btn:hover{background:#f29a52;}
+
+  footer{
+    padding:50px 20px;
+    text-align:center;
+    max-width:600px;
+    margin:0 auto;
+  }
+  footer h3{
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    margin-bottom:18px;
+  }
+  .socials{
+    display:flex;
+    justify-content:center;
+    gap:24px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    font-size:0.9rem;
+  }
+  .socials a{color:var(--leaf);text-decoration:none;font-weight:700;}
+  footer .contact{color:#6B6354;font-size:0.9rem;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">IIMk <span>DIGITAL</span></div>
+  <nav>
+    <a href="#produits">Produits</a>
+    <a href="#affiliation">Affiliation</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Niger · Formations en ligne</div>
+  <h1 class="display">De 0 à <em>revenus en ligne</em>, étape par étape</h1>
+  <p>Des formations claires et pratiques pour démarrer ton activité digitale : business, marketing, IA et e-commerce — accessibles dès aujourd'hui.</p>
+  <a href="https://eghqmtzl.mychariow.shop" class="btn">Voir la boutique</a>
+  <a href="#produits" class="btn-outline">Découvrir les packs</a>
+</section>
+
+<section class="products" id="produits">
+  <div class="ticket">
+    <div class="ticket-tag tag-free">Gratuit</div>
+    <h3>Pack 20 Formations Business & Digital + Bonus</h3>
+    <p>20 formations essentielles pour poser les bases de ton business en ligne, avec bonus inclus.</p>
+    <div class="price"><span class="free">0 XOF</span></div>
+    <hr>
+    <a href="https://eghqmtzl.mychariow.shop" target="_blank">Télécharger gratuitement</a>
+  </div>
+  <div class="ticket">
+    <div class="ticket-tag tag-paid">Pack complet</div>
+    <h3>Pack 50 Formations Digitales</h3>
+    <p>Un programme complet pour aller plus loin : 50 formations couvrant les compétences clés du digital.</p>
+    <div class="price">5 000 XOF</div>
+    <hr>
+    <a href="https://eghqmtzl.mychariow.shop" target="_blank">Accéder au pack</a>
+  </div>
+</section>
+
+<section class="affiliate" id="affiliation">
+  <h2 class="display">Gagne 700 XOF par vente</h2>
+  <p>Rejoins notre programme d'affiliation et touche 40% de commission sur chaque vente du Pack 50 Formations.</p>
+  <a href="https://eghqmtzl.mychariow.shop" class="btn">Devenir affilié</a>
+</section>
+
+<footer>
+  <h3 class="display">Suis IIMk DIGITAL</h3>
+  <div class="socials">
+    <a href="https://vm.tiktok.com/ZS9Yo6UT5SWjH-emTZJ" target="_blank">TikTok</a>
+    <a href="https://instagram.com/iimkkdigital05" target="_blank">Instagram</a>
+    <a href="https://facebook.com/share/1BTcNUZ4V1" target="_blank">Facebook</a>
+    <a href="https://t.me/IIMkDIGITAL" target="_blank">Telegram</a>
+  </div>
+  <p class="contact">iimkdigital05@gmail.com</p>
+</footer>
+
+</body>
+</html>
